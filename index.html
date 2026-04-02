@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala Igreja Pro</title>
+    <style>
+        :root { 
+            --p: #2563eb; 
+            --bg: #f1f5f9; 
+            --card-bg: #ffffff;
+            --txt: #1e293b; 
+            --adm: #dc2626; 
+            --inter: #7c3aed; /* Cor roxa para intercessão */
+        }
+        
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif; 
+            background: var(--bg); 
+            color: var(--txt); 
+            margin: 0; 
+            padding-bottom: 50px; 
+        }
+
+        header { 
+            background: var(--p); 
+            color: white; 
+            padding: 20px; 
+            text-align: center; 
+            font-weight: bold; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .admin-lock { 
+            position: absolute; right: 10px; top: 15px; 
+            background: rgba(255,255,255,0.2); border: none; 
+            color: white; padding: 8px 12px; border-radius: 20px; 
+            cursor: pointer; font-size: 0.7rem; 
+        }
+        
+        .container { padding: 15px; max-width: 500px; margin: auto; }
+        
+        .status-badge { 
+            text-align: center; font-size: 0.75rem; 
+            margin-bottom: 15px; font-weight: bold; 
+            padding: 5px; border-radius: 5px;
+        }
+        .mode-view { background: #e2e8f0; color: #64748b; }
+        .mode-edit { background: #fee2e2; color: var(--adm); border: 1px solid var(--adm); }
+
+        .tab-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .tab-header {
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 0 18px 18px 18px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .tab-card.active .tab-content { display: block; }
+        .tab-card.active .tab-header { color: var(--p); }
+
+        .row { display: flex; align-items: center; margin-top: 12px; }
+        .row label { flex: 1; font-size: 0.8rem; font-weight: bold; color: #64748b; }
+        
+        input, textarea { 
+            flex: 2; padding: 10px; border: 1px solid #e2e8f0; 
+            border-radius: 8px; outline: none; background: #f8fafc;
+            font-size: 0.9rem;
+        }
+        
+        input:disabled, textarea:disabled { 
+            background: transparent; border: transparent; 
+            color: #1e293b; font-weight: 600; padding-left: 0;
+        }
+
+        .btn-save { 
+            display: none; background: #10b981; color: white; border: none; 
+            padding: 15px; width: 100%; border-radius: 12px; 
+            font-size: 1rem; font-weight: bold; cursor: pointer; 
+            margin-top: 20px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Escala Igreja Pro
+    <button class="admin-lock" onclick="toggleAdmin()">🔒 ACESSO ADM</button>
+</header>
+
+<div class="container">
+    <div id="status" class="status-badge mode-view">MODO VISUALIZAÇÃO</div>
+
+    <!-- ABA INTERCESSÃO -->
+    <div class="tab-card">
+        <div class="tab-header" onclick="toggleTab(this)">
+            <span style="color: var(--inter);">🙏 Intercessão</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="tab-content">
+            <div class="row"><label>Intercessor 1:</label><input type="text" id="inter1" disabled></div>
+            <div class="row"><label>Intercessor 2:</label><input type="text" id="inter2" disabled></div>
+            <div class="row"><label>Intercessor 3:</label><input type="text" id="inter3" disabled></div>
+        </div>
+    </div>
+
+    <!-- ABA INSTRUMENTAL -->
+    <div class="tab-card">
+        <div class="tab-header" onclick="toggleTab(this)">
+            <span>🎸 Instrumental</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="tab-content">
+            <div class="row"><label>Violão:</label><input type="text" id="violao" disabled></div>
+            <div class="row"><label>Guitarra:</label><input type="text" id="guitarra" disabled></div>
+            <div class="row"><label>Teclado:</label><input type="text" id="teclado" disabled></div>
+            <div class="row"><label>Baixo:</label><input type="text" id="baixo" disabled></div>
+            <div class="row"><label>Bateria:</label><input type="text" id="bateria" disabled></div>
+        </div>
+    </div>
+
+    <!-- ABA VOCAL -->
+    <div class="tab-card">
+        <div class="tab-header" onclick="toggleTab(this)">
+            <span>🎤 Vocal</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="tab-content">
+            <div class="row"><label>Líder:</label><input type="text" id="voz_principal" disabled></div>
+            <div class="row"><label>Backing 1:</label><input type="text" id="backing1" disabled></div>
+            <div class="row"><label>Backing 2:</label><input type="text" id="backing2" disabled></div>
+            <div class="row"><label>Backing 3:</label><input type="text" id="backing3" disabled></div>
+        </div>
+    </div>
+
+    <!-- ABA DIACONATO -->
+    <div class="tab-card">
+        <div class="tab-header" onclick="toggleTab(this)">
+            <span>👔 Diáconos / Recepção</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="tab-content">
+            <div class="row"><label>Responsável:</label><input type="text" id="diac_resp" disabled></div>
+            <div class="row"><label>Porta 1:</label><input type="text" id="diac_porta1" disabled></div>
+            <div class="row"><label>Porta 2:</label><input type="text" id="diac_porta2" disabled></div>
+        </div>
+    </div>
+
+    <!-- ABA MÍDIA -->
+    <div class="tab-card">
+        <div class="tab-header" onclick="toggleTab(this)">
+            <span>💻 Som e Mídia</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="tab-content">
+            <div class="row"><label>Som/P.A:</label><input type="text" id="som" disabled></div>
+            <div class="row"><label>Projeção:</label><input type="text" id="projecao" disabled></div>
+            <div class="row"><label>Live:</label><input type="text" id="transmissao" disabled></div>
+        </div>
+    </div>
+
+    <!-- ABA AVISOS -->
+    <div class="tab-card">
+        <div class="tab-header" onclick="toggleTab(this)">
+            <span>📢 Avisos</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="tab-content">
+            <textarea id="avisos" disabled placeholder="Sem avisos..." style="width: 100%; margin-top:10px; height: 80px;"></textarea>
+        </div>
+    </div>
+
+    <button id="btnSave" class="btn-save" onclick="salvarDados()">💾 SALVAR ESCALA DA SEMANA</button>
+</div>
+
+<script>
+    // IDs dos campos atualizados incluindo intercessão
+    const campos = [
+        'inter1', 'inter2', 'inter3',
+        'violao', 'guitarra', 'teclado', 'baixo', 'bateria', 
+        'voz_principal', 'backing1', 'backing2', 'backing3',
+        'diac_resp', 'diac_porta1', 'diac_porta2',
+        'som', 'projecao', 'transmissao', 'avisos'
+    ];
+
+    const SENHA_ADM = "1234"; 
+
+    window.onload = carregarDados;
+
+    function carregarDados() {
+        campos.forEach(id => {
+            const valor = localStorage.getItem(id);
+            if (valor) document.getElementById(id).value = valor;
+        });
+    }
+
+    function toggleTab(header) {
+        const card = header.parentElement;
+        const isOpen = card.classList.contains('active');
+        if (!isOpen) {
+            card.classList.add('active');
+            header.querySelector('.arrow').innerText = '▲';
+        } else {
+            card.classList.remove('active');
+            header.querySelector('.arrow').innerText = '▼';
+        }
+    }
+
+    function toggleAdmin() {
+        const senha = prompt("Senha Administrativa:");
+        if (senha === SENHA_ADM) {
+            habilitarEdicao(true);
+            document.querySelectorAll('.tab-card').forEach(c => c.classList.add('active'));
+        } else {
+            alert("Senha incorreta!");
+        }
+    }
+
+    function habilitarEdicao(status) {
+        campos.forEach(id => {
+            document.getElementById(id).disabled = !status;
+        });
+        document.getElementById('btnSave').style.display = status ? 'block' : 'none';
+        const statusDiv = document.getElementById('status');
+        statusDiv.innerText = status ? "MODO ADMIN: EDITANDO" : "MODO VISUALIZAÇÃO";
+        statusDiv.className = status ? "status-badge mode-edit" : "status-badge mode-view";
+    }
+
+    function salvarDados() {
+        campos.forEach(id => {
+            localStorage.setItem(id, document.getElementById(id).value);
+        });
+        habilitarEdicao(false);
+        alert("✅ Escala salva com sucesso!");
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
